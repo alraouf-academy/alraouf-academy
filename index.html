@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>أكاديمية الرؤوف — دروس أونلاين في المناهج السعودية</title>
+<meta name="description" content="أكاديمية الرؤوف: حصص فردية مباشرة عبر Zoom في المناهج السعودية لكل المراحل، مع المعلّم عبد الرؤوف ربيع وحصة تجريبية مجانية وملازم مجانية.">
+<meta name="keywords" content="أكاديمية الرؤوف, دروس أونلاين, المناهج السعودية, حصص Zoom, عبد الرؤوف ربيع, دروس خصوصية السعودية">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="أكاديمية الرؤوف — دروس أونلاين في المناهج السعودية">
+<meta property="og:description" content="حصص فردية مباشرة عبر Zoom لكل المراحل مع المعلّم عبد الرؤوف ربيع، وحصة تجريبية مجانية.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<!--
+  ============================================================
+  أكاديمية الرؤوف — دليل التعديل السريع (للمعلّم عبد الرؤوف ربيع)
+  ============================================================
+  1) الأسعار ورقم الواتساب ونسبة الخصم:
+     عدّلهم من مكان واحد بس: كائن CONFIG في أول كود الجافاسكريبت تحت خالص.
+     التعديل هناك بيغيّر كروت الأسعار والحاسبة وسعر البداية تلقائيًا.
+  2) أي نص ظاهر في الموقع (عناوين، وصف، أسئلة):
+     دور عليه هنا في HTML وغيّره مباشرة — كل قسم فوقه تعليق باسمه.
+  3) الألوان: عدّل متغيرات :root في أول كود التنسيق (--navy و --gold).
+  4) رقم الواتساب: محطوط حاليًا 01010280371 بصيغة دولية 201010280371
+     (من غير + ولا مسافات)، وأزرار الحجز بتفتح واتساب على الرقم ده.
+  ============================================================
+-->
+<style>
+  /* ===== الألوان — غيّر من هنا ===== */
+  :root{
+    --navy:#0a2a4a; --navy2:#0d3a63; --gold:#f2c14e; --gold-dark:#b9821a;
+    --bg:#eef3f8; --card:#ffffff; --ink:#10263d; --muted:#5b7186;
+    --line:#dbe6f0; --green:#22c55e; --teal:#0e9f8a;
+    --radius:20px;
+  }
+  [data-theme="dark"]{
+    --bg:#081c31; --card:#0e2c4b; --ink:#eef5fc; --muted:#a9bfd3; --line:#1d4066;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Cairo",system-ui,sans-serif;background:var(--bg);color:var(--ink);
+       padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  a{color:inherit;text-decoration:none}
+  button,input,select,textarea{font:inherit}
+  button{cursor:pointer;min-height:44px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  .gold-btn{background:var(--gold);color:#1c2a10;border:0;border-radius:14px;
+            padding:12px 26px;font-weight:800;box-shadow:0 10px 24px rgba(242,193,78,.35)}
+  .gold-btn:hover{filter:brightness(1.05)}
+  .ghost-btn{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.35);
+             border-radius:14px;padding:12px 26px;font-weight:700}
+  .kicker{color:var(--muted);font-weight:700;font-size:.95rem}
+  h2.sec{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:900;margin:.2em 0 .3em;line-height:1.35}
+  .sec-sub{color:var(--muted);max-width:640px;line-height:1.9}
+  section{padding:64px 0}
+
+  /* ===== الشريط العلوي ===== */
+  header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);
+         backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;gap:22px;padding:12px 0}
+  .logo{display:flex;align-items:center;gap:10px;margin-inline-end:auto}
+  .logo-mark{width:46px;height:46px;border-radius:13px;background:var(--navy);color:var(--gold);
+             display:grid;place-items:center;font-size:1.5rem;font-weight:900}
+  .logo b{display:block;line-height:1.15;font-size:1.05rem}
+  .logo small{color:var(--muted);font-weight:600}
+  nav{display:flex;gap:20px;font-weight:700;color:var(--muted)}
+  nav a{padding:8px 2px}
+  nav a:hover{color:var(--ink)}
+  .theme-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
+             background:var(--card);font-size:1.05rem}
+  @media(max-width:900px){nav{display:none}}
+  @media(max-width:560px){
+    .logo b,.logo small{white-space:nowrap}
+    header .gold-btn{padding:10px 14px;font-size:.92rem;white-space:nowrap}
+    .bar{gap:12px}
+  }
+
+  /* ===== شريط الخصم ===== */
+  .promo{margin-top:18px;background:#fdf3d7;color:#5c4a12;border:1px solid #f0dc9f;
+         border-radius:16px;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  [data-theme="dark"] .promo{background:#2a2a14;color:#f2dc9f;border-color:#4a441f}
+  .promo .pct{background:var(--gold);color:#1c2a10;font-weight:900;border-radius:10px;padding:6px 14px}
+  .promo a{margin-inline-start:auto;font-weight:800;color:var(--gold-dark);padding:8px 0}
+
+  /* ===== الهيرو ===== */
+  .hero{margin-top:22px;background:linear-gradient(135deg,#071e36,var(--navy) 55%,var(--navy2));
+        color:#fff;border-radius:0;padding:56px 0 0;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+  .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.3);
+        border-radius:999px;padding:7px 16px;font-weight:700;font-size:.9rem;background:rgba(255,255,255,.06)}
+  .dot{width:9px;height:9px;border-radius:50%;background:#2ee6a8}
+  h1{font-size:clamp(2rem,5.2vw,3.4rem);font-weight:900;line-height:1.45;margin:20px 0 14px}
+  h1 .g{color:var(--gold)}
+  .hero p.lead{color:#c9d9ea;line-height:2;font-size:1.08rem;max-width:560px}
+  .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0}
+  @media(max-width:560px){.chips{grid-template-columns:1fr}}
+  .chip{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);border-radius:16px;
+        padding:14px 16px;font-weight:800;display:flex;gap:10px;align-items:center}
+  .chip span.ic{background:rgba(242,193,78,.18);color:var(--gold);border-radius:9px;
+                width:32px;height:32px;display:grid;place-items:center;flex:none}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .hero-note{color:#9fb6cc;margin-top:16px;font-size:.95rem}
+  .stars{display:inline-block;margin-top:18px;border:1px solid rgba(242,193,78,.5);color:var(--gold);
+         border-radius:999px;padding:7px 18px;font-weight:800}
+
+  /* كارت محاكاة حصة Zoom */
+  .zoom{position:relative;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.18);
+        border-radius:26px;padding:20px;margin-bottom:56px}
+  .zoom-head{display:flex;align-items:center;gap:10px;font-weight:800;margin-bottom:16px}
+  .live{background:#3a1420;color:#ff8fa3;border-radius:999px;padding:3px 12px;font-size:.82rem;margin-inline-start:auto}
+  .zoom-body{display:grid;grid-template-columns:150px 1fr;gap:14px}
+  @media(max-width:560px){.zoom-body{grid-template-columns:1fr}}
+  .side-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+             border-radius:18px;padding:16px;text-align:center}
+  .avatar{width:58px;height:58px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;
+          font-size:1.6rem;background:linear-gradient(180deg,#f6d9a8 55%,var(--teal) 55%)}
+  .side-card small{color:#a9bfd3}
+  .praise{margin-top:14px;text-align:start}
+  .praise b{color:var(--gold)}
+  .board{background:#fff;color:var(--ink);border-radius:18px;padding:22px;position:relative;
+         background-image:linear-gradient(#eef3f8 1px,transparent 1px),linear-gradient(90deg,#eef3f8 1px,transparent 1px);
+         background-size:26px 26px}
+  .board .tag{color:var(--muted);font-weight:700;font-size:.85rem}
+  .board h3{margin:8px 0;font-size:1.25rem}
+  .board .eq{font-size:2.2rem;font-weight:900;direction:ltr;text-align:right}
+  .board .eq b{color:var(--gold-dark)}
+  .board p{color:var(--muted);line-height:1.9}
+  .teacher-chip{position:absolute;bottom:14px;inset-inline-start:14px;background:var(--navy);color:#fff;
+                border-radius:14px;padding:8px 14px;display:flex;gap:10px;align-items:center}
+  .teacher-chip .avatar{width:38px;height:38px;font-size:1.05rem;margin:0}
+  .teacher-chip small{color:#a9bfd3;display:block}
+  .price-badge{position:absolute;top:-22px;inset-inline-end:26px;background:var(--gold);color:#1c2a10;
+               border-radius:16px;padding:10px 18px;font-weight:900;text-align:center;
+               box-shadow:0 14px 28px rgba(0,0,0,.3);transform:rotate(-2deg)}
+  .price-badge small{display:block;font-weight:700}
+  .report{position:absolute;bottom:-26px;inset-inline-start:-8px;background:#fff;color:var(--ink);
+          border-radius:18px;padding:16px 18px;max-width:300px;box-shadow:0 20px 40px rgba(0,0,0,.35);
+          display:flex;gap:12px}
+  .report .ok{background:#dcf7e8;color:#128a4c;width:38px;height:38px;border-radius:12px;
+              display:grid;place-items:center;font-weight:900;flex:none}
+  .report p{margin:2px 0 0;color:var(--muted);font-size:.92rem;line-height:1.8}
+  .zoom-controls{display:flex;gap:12px;justify-content:center;margin-top:20px}
+  .zoom-controls span{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.1);
+                      display:grid;place-items:center;font-size:1.05rem}
+  .zoom-controls .end{background:#e5484d;width:64px;border-radius:999px}
+
+  /* شريط أرقام سريعة */
+  .strip{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid rgba(255,255,255,.2);
+         border-radius:18px;overflow:hidden;margin:8px 0 44px;background:rgba(255,255,255,.04)}
+  @media(max-width:700px){.strip{grid-template-columns:1fr}}
+  .strip div{padding:20px;text-align:center}
+  .strip div+div{border-inline-start:1px solid rgba(255,255,255,.15)}
+  .strip b{color:var(--gold);font-size:1.12rem;display:block}
+  .strip small{color:#b7cbde}
+
+  /* ===== كروت الأسعار ===== */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:36px}
+  @media(max-width:900px){.cards{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;
+        border-top:6px solid var(--teal)}
+  .card.mid{border-top-color:var(--gold)}
+  .card.sec-card{border-top-color:#3b82c4}
+  .card .row{display:flex;justify-content:space-between;align-items:center}
+  .badge{border-radius:999px;padding:4px 14px;font-weight:800;font-size:.85rem;background:#e2f5f0;color:#0b7a66}
+  .mid .badge{background:#fdf0cd;color:#8a6410}
+  .sec-card .badge{background:#e3eefb;color:#2563a8}
+  .card .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:1.4rem;background:#e2f5f0}
+  .mid .ic{background:#fdf0cd}.sec-card .ic{background:#e3eefb}
+  .card h3{font-size:1.45rem;margin:18px 0 8px}
+  .card p{color:var(--muted);line-height:1.95;min-height:76px}
+  .price{font-size:2.6rem;font-weight:900}
+  .price small{font-size:1rem;color:var(--muted);font-weight:700}
+  .subjects{display:none;margin:14px 0;padding:0;list-style:none}
+  .subjects.open{display:block}
+  .subjects li{padding:8px 0;border-bottom:1px dashed var(--line);font-weight:600}
+  .subjects li::before{content:"✓ ";color:var(--teal);font-weight:900}
+  .card .toggle{width:100%;margin-top:16px;border:1px solid var(--line);background:transparent;
+                color:var(--ink);border-radius:14px;font-weight:800;padding:12px}
+  .mid .toggle{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .calc-link{display:block;text-align:center;margin-top:16px;color:var(--gold-dark);font-weight:800;padding:8px}
+
+  /* ===== المعلّم ===== */
+  .teacher{display:grid;grid-template-columns:320px 1fr;gap:30px;align-items:center;
+           background:var(--card);border:1px solid var(--line);border-radius:28px;padding:36px;margin-top:30px}
+  @media(max-width:800px){.teacher{grid-template-columns:1fr;text-align:center}}
+  .teacher-photo{width:220px;height:220px;border-radius:50%;margin:0 auto;display:grid;place-items:center;
+                 font-size:5rem;background:linear-gradient(180deg,#f6d9a8 55%,var(--navy) 55%);
+                 border:6px solid var(--gold)}
+  .teacher h3{font-size:1.9rem;margin:6px 0}
+  .teacher p{color:var(--muted);line-height:2}
+  .teacher ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+  @media(max-width:800px){.teacher ul{justify-content:center}}
+  .teacher li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-weight:700}
+
+  /* ===== الملازم + خطوات المتابعة ===== */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  @media(max-width:900px){.duo{grid-template-columns:1fr}}
+  .panel{border-radius:28px;padding:36px}
+  .panel.dark{background:linear-gradient(150deg,#071e36,var(--navy2));color:#fff}
+  .panel.light{background:var(--card);border:1px solid var(--line)}
+  .panel h3{font-size:1.8rem;margin:8px 0;line-height:1.5}
+  .panel.dark p{color:#c9d9ea;line-height:2}
+  .tags{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+  .tags span{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 16px;font-weight:700}
+  .files{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:20px}
+  .files li{list-style:none;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12);font-weight:600}
+  .files ul{padding:0;margin:10px 0 0}
+  .today{background:var(--gold);color:#1c2a10;border-radius:999px;padding:2px 12px;font-size:.8rem;font-weight:900}
+  .steps{list-style:none;padding:0;margin:24px 0 0}
+  .steps li{display:flex;gap:16px;padding:14px 0}
+  .steps .num{width:46px;height:46px;flex:none;border-radius:14px;background:var(--navy);color:var(--gold);
+              display:grid;place-items:center;font-weight:900;font-size:1.1rem}
+  .steps b{display:block;font-size:1.1rem}
+  .steps p{color:var(--muted);margin:4px 0;line-height:1.9}
+
+  /* ===== الحاسبة ===== */
+  .calc{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;margin-top:34px;align-items:start}
+  @media(max-width:900px){.calc{grid-template-columns:1fr}}
+  .calc-form{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:30px}
+  .calc-form h4{margin:22px 0 12px;font-size:1.05rem}
+  .calc-form h4:first-child{margin-top:0}
+  .calc-form h4 .n{background:#fdf0cd;color:#8a6410;border-radius:8px;padding:2px 10px;margin-inline-end:8px}
+  .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .opts.four{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:560px){.opts,.opts.four{grid-template-columns:repeat(2,1fr)}}
+  .opt{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;
+       padding:14px 8px;font-weight:800;line-height:1.6}
+  .opt small{display:block;color:var(--muted);font-weight:600}
+  .opt.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .opt.active small{color:var(--gold)}
+  select,input[type=text],input[type=tel],textarea{width:100%;border:1px solid var(--line);border-radius:14px;
+       padding:13px 16px;background:var(--bg);color:var(--ink);min-height:48px}
+  .summary{background:linear-gradient(160deg,#071e36,var(--navy2));color:#fff;border-radius:26px;padding:30px}
+  .summary .line{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+  .summary .total{font-size:2.4rem;font-weight:900}
+  .summary .total small{font-size:1rem}
+  .wa-btn{width:100%;background:var(--green);color:#fff;border:0;border-radius:14px;
+          padding:15px;font-weight:900;font-size:1.05rem;margin-top:18px}
+  .summary .note{color:#b7cbde;text-align:center;font-size:.92rem;line-height:1.9}
+
+  /* ===== الأسئلة ===== */
+  .faq{max-width:860px;margin:34px auto 0}
+  details{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:14px}
+  summary{list-style:none;cursor:pointer;padding:20px 24px;font-weight:800;display:flex;
+          justify-content:space-between;align-items:center;gap:14px;min-height:52px}
+  summary::-webkit-details-marker{display:none}
+  summary .plus{width:36px;height:36px;flex:none;border-radius:50%;background:var(--bg);
+                display:grid;place-items:center;font-size:1.2rem}
+  details p{padding:0 24px 22px;color:var(--muted);line-height:2;margin:0}
+
+  /* ===== النماذج ===== */
+  .form-card{max-width:720px;margin:32px auto 0;background:var(--card);border:1px solid var(--line);
+             border-radius:26px;padding:32px}
+  .form-card label{font-weight:800;display:block;margin:18px 0 8px}
+  .form-card label:first-child{margin-top:0}
+  .stars-input{display:flex;gap:10px}
+  .stars-input button{width:48px;height:48px;border-radius:13px;border:1px solid var(--line);
+                      background:var(--bg);font-size:1.25rem;color:#c3d2e0}
+  .stars-input button.on{color:var(--gold-dark);background:#fdf0cd;border-color:var(--gold)}
+  .form-note{color:var(--muted);font-size:.92rem;line-height:1.9;margin-top:16px}
+  .toast{display:none;margin-top:16px;background:#dcf7e8;color:#0d6b3c;border-radius:14px;
+         padding:14px 18px;font-weight:700;line-height:1.9}
+  .toast.show{display:block}
+
+  /* ===== الدعوة الأخيرة والفوتر ===== */
+  .final{background:linear-gradient(140deg,#071e36,var(--navy2));color:#fff;border-radius:32px;
+         padding:52px 36px;text-align:center}
+  .final h2{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:900;margin:0 0 12px;line-height:1.5}
+  .final p{color:#c9d9ea;line-height:2}
+  .callback{display:grid;grid-template-columns:1fr 1fr auto;gap:14px;max-width:760px;margin:28px auto 0;text-align:start}
+  @media(max-width:700px){.callback{grid-template-columns:1fr}}
+  .callback label{font-weight:800;display:block;margin-bottom:8px}
+  .callback .dark-btn{align-self:end;background:#05182c;color:#fff;border:0;border-radius:14px;
+                      padding:14px 30px;font-weight:900;min-height:52px}
+  footer{background:var(--card);border-top:1px solid var(--line);padding:48px 0 30px;margin-top:70px}
+  .foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:34px}
+  @media(max-width:800px){.foot{grid-template-columns:1fr}}
+  footer h4{margin:0 0 16px}
+  footer ul{list-style:none;padding:0;margin:0}
+  footer li{margin:10px 0}
+  footer li a{color:var(--muted);font-weight:600;padding:6px 0;display:inline-block}
+  footer p{color:var(--muted);line-height:2}
+  .copy{border-top:1px solid var(--line);margin-top:34px;padding-top:20px;color:var(--muted);
+        display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.92rem}
+  .center{text-align:center}
+  .center .sec-sub{margin:0 auto}
+</style>
+</head>
+<body>
+
+<!-- ===== الشريط العلوي: الاسم والروابط ===== -->
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top">
+      <span class="logo-mark">ر</span>
+      <span><b>أكاديمية الرؤوف</b><small>Al-Raouf Academy</small></span>
+    </a>
+    <nav>
+      <a href="#pricing">المواد والأسعار</a>
+      <a href="#teacher">المعلّم</a>
+      <a href="#handouts">الملازم المجانية</a>
+      <a href="#faq">الأسئلة الشائعة</a>
+      <a href="#reviews">آراء أولياء الأمور</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" aria-label="تبديل الوضع الليلي">🌙</button>
+    <a class="gold-btn" href="#book">احجز الحصة المجانية</a>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap">
+  <!-- ===== شريط الخصم: النسبة بتتعدل من CONFIG ===== -->
+  <div class="promo">
+    <span class="pct"><span data-discount>10</span>%</span>
+    <span><b>خصم <span data-discount>10</span>% على اشتراك الشهر</b><br>
+    <small>يُحسب تلقائيًا في حاسبة السعر تحت.</small></span>
+    <a href="#pricing">شوف الأسعار ←</a>
+  </div>
+</div>
+
+<!-- ===== الهيرو: العنوان الرئيسي ===== -->
+<div class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="pill"><span class="dot"></span> مناهج سعودية · حصص فردية مباشرة عبر Zoom</span>
+        <h1>ابنك يذاكر <span class="g">المنهج السعودي</span> مباشرة، وحده مع المعلّم، وهو <span class="g">في بيته</span></h1>
+        <p class="lead">حصة كاملة لطالب واحد فقط، يشرح فيها المعلّم عبد الرؤوف ربيع على مستوى ابنك بالضبط،
+           ويتابع تقدمه أولًا بأول — وتصلك أنت خلاصة كل حصة.</p>
+        <div class="chips">
+          <div class="chip"><span class="ic">✓</span> حصة تجريبية مجانية</div>
+          <div class="chip"><span class="ic">✉</span> متابعة بعد كل حصة</div>
+          <div class="chip"><span class="ic">ر.س</span> أسعار تبدأ من <span data-price="primary">20</span> ريالًا</div>
+        </div>
+        <div class="cta-row">
+          <a class="gold-btn" href="#book">احجز الحصة المجانية ←</a>
+          <a class="ghost-btn" href="#pricing">شوف الأسعار</a>
+        </div>
+        <p class="hero-note">ابدأ بالتجريبية، وتعرّف على مستوى ابنك وأسلوب الشرح قبل أي التزام.</p>
+        <span class="stars">★ شرح هادئ ومتابعة قريبة لكل طالب</span>
+      </div>
+
+      <!-- محاكاة شكل الحصة -->
+      <div class="zoom" aria-hidden="true">
+        <div class="price-badge"><span data-price="primary">20</span> ريالًا<small>تبدأ أسعار الساعة من</small></div>
+        <div class="zoom-head">Zoom · حصة فردية مباشرة <span class="live">● مباشر</span></div>
+        <div class="zoom-body">
+          <div>
+            <div class="side-card"><div class="avatar">🧑</div><b>الطالب</b><br><small>حصة فردية 1 إلى 1</small></div>
+            <div class="side-card praise"><b>أحسنت!</b><br><small>جرّب المسألة التالية بنفس الطريقة.</small></div>
+          </div>
+          <div class="board">
+            <span class="tag">السبورة التفاعلية</span>
+            <h3>جمع الكسور خطوة بخطوة</h3>
+            <div class="eq">3/4 + 1/4 = <b>1</b></div>
+            <p>شرح مباشر وتدريب فوري، مع تصحيح الإجابة في نفس اللحظة.</p>
+            <div class="teacher-chip"><div class="avatar">👨‍🏫</div>
+              <span><b>المعلّم عبد الرؤوف ربيع</b><small>يشرح ويتابع مباشرة</small></span></div>
+          </div>
+        </div>
+        <div class="zoom-controls"><span>🎙️</span><span>🎥</span><span>🖥️</span><span class="end">📞</span></div>
+        <div class="report"><span class="ok">✓</span>
+          <span><b>متابعة بعد الحصة</b><p>يصل ولي الأمر تقرير مختصر بما تم وما يحتاج إلى تدريب.</p></span></div>
+      </div>
+    </div>
+
+    <div class="strip">
+      <div><b>كل المراحل والمواد</b><small>ابتدائي · متوسط · ثانوي</small></div>
+      <div><b>من حصة إلى 4 حصص</b><small>أسبوعيًا حسب احتياج الطالب</small></div>
+      <div><b>40 إلى 120 دقيقة</b><small>مدة الحصة حسب الهدف والمادة</small></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== المراحل والأسعار: الأسعار من CONFIG ===== -->
+<section id="pricing">
+  <div class="wrap">
+    <span class="kicker">المراحل والأسعار</span>
+    <h2 class="sec">سعر واضح من أول لحظة، ولكل مرحلة خطتها</h2>
+    <p class="sec-sub">اختر مرحلة ابنك، وشاهد المواد المتاحة، ثم احسب تكلفة الشهر قبل الحجز.</p>
+
+    <div class="cards">
+      <article class="card">
+        <div class="row"><span class="badge">تأسيس ومتابعة</span><span class="ic">📘</span></div>
+        <h3>المرحلة الابتدائية</h3>
+        <p>تأسيس هادئ في القراءة والحساب والمواد الأساسية، بمتابعة قريبة من ولي الأمر.</p>
+        <div class="price"><span data-price="primary">20</span> <small>ريالًا / ساعة</small></div>
+        <ul class="subjects"><li>رياضيات</li><li>لغتي</li><li>علوم</li><li>إنجليزي</li><li>دراسات إسلامية</li></ul>
+        <button class="toggle" type="button">شوف المواد</button>
+        <a class="calc-link" href="#calculator" data-stage-link="primary">احسب تكلفة الشهر ←</a>
+      </article>
+
+      <article class="card mid">
+        <div class="row"><span class="badge">بناء المهارات</span><span class="ic">📊</span></div>
+        <h3>المرحلة المتوسطة</h3>
+        <p>تقوية الفهم وحل الواجبات والاستعداد للاختبارات، مع تدريب منتظم على أسئلة المنهج.</p>
+        <div class="price"><span data-price="middle">25</span> <small>ريالًا / ساعة</small></div>
+        <ul class="subjects"><li>رياضيات</li><li>علوم</li><li>لغتي الخالدة</li><li>إنجليزي</li><li>دراسات اجتماعية</li></ul>
+        <button class="toggle" type="button">شوف المواد</button>
+        <a class="calc-link" href="#calculator" data-stage-link="middle">احسب تكلفة الشهر ←</a>
+      </article>
+
+      <article class="card sec-card">
+        <div class="row"><span class="badge">تركيز واستعداد</span><span class="ic">🎓</span></div>
+        <h3>المرحلة الثانوية</h3>
+        <p>شرح مركز للمواد العلمية والأدبية، ومراجعة منظمة قبل الاختبارات حسب مستوى الطالب.</p>
+        <div class="price"><span data-price="secondary">35</span> <small>ريالًا / ساعة</small></div>
+        <ul class="subjects"><li>رياضيات</li><li>فيزياء</li><li>كيمياء</li><li>أحياء</li><li>إنجليزي</li><li>قدرات وتحصيلي</li></ul>
+        <button class="toggle" type="button">شوف المواد</button>
+        <a class="calc-link" href="#calculator" data-stage-link="secondary">احسب تكلفة الشهر ←</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== المعلّم: عبد الرؤوف ربيع فقط ===== -->
+<section id="teacher" style="padding-top:0">
+  <div class="wrap">
+    <span class="kicker">تعرّف على معلّمك</span>
+    <h2 class="sec">معلّم واحد يعرف ابنك بالاسم</h2>
+    <div class="teacher">
+      <div class="teacher-photo" aria-hidden="true">👨‍🏫</div>
+      <div>
+        <span class="badge">المعلّم</span>
+        <h3>عبد الرؤوف ربيع</h3>
+        <p>في أكاديمية الرؤوف لا يتنقّل ابنك بين معلّمين مختلفين؛ يدرّسه المعلّم عبد الرؤوف ربيع بنفسه
+           في كل حصة، فيعرف مستواه ونقاط قوته وما يحتاج إلى تقوية، ويبني خطته على ذلك من أول حصة تجريبية.</p>
+        <ul>
+          <li>حصص فردية 1 إلى 1 عبر Zoom</li>
+          <li>متابعة وتقرير لولي الأمر بعد كل حصة</li>
+          <li>ملازم مجانية للمراجعة والتدريب</li>
+          <li>مواعيد مرنة بعد الظهر والمساء</li>
+        </ul>
+        <a class="gold-btn" href="#book" style="display:inline-block;margin-top:10px">احجز حصة مجانية مع المعلّم</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== الملازم المجانية + خطوات المتابعة ===== -->
+<section id="handouts" style="padding-top:0">
+  <div class="wrap duo">
+    <div class="panel dark">
+      <span class="kicker" style="color:var(--gold)">ملزمة اليوم</span>
+      <h3>ملزمة مجانية جديدة كل يوم</h3>
+      <p>ملازم PDF لكل المراحل والمواد، مرتبطة بالمنهج السعودي، لتساعد ابنك على المراجعة والتدريب بين الحصص.</p>
+      <div class="tags"><span>ابتدائي</span><span>متوسط</span><span>ثانوي</span><span>PDF مجاني</span></div>
+      <div class="files">
+        <b><span style="color:var(--gold)">٢٠</span> ملف متاح مجانًا</b>
+        <ul>
+          <li><span class="today">ملزمة اليوم</span> الوحدة الأولى: دراسة الحياة — علوم · الأول الثانوي</li>
+          <li>Unit 4: Glorious Food — إنجليزي · الخامس الابتدائي</li>
+          <li>Unit 3: Job Paths — إنجليزي · الخامس الابتدائي</li>
+        </ul>
+      </div>
+      <button class="gold-btn" type="button" id="handoutBtn" style="margin-top:20px">اطلب ملزمة اليوم مجانًا</button>
+    </div>
+
+    <div class="panel light">
+      <span class="kicker">خطوات المتابعة</span>
+      <h3>من أول حصة، الصورة واضحة لولي الأمر</h3>
+      <ol class="steps">
+        <li><span class="num">1</span><span><b>تقييم المستوى</b>
+          <p>نتعرف على مستوى الطالب ونقاط القوة والاحتياج في الحصة التجريبية.</p></span></li>
+        <li><span class="num">2</span><span><b>خطة مناسبة</b>
+          <p>نحدد المادة وعدد الحصص ومدة كل حصة حسب هدف الطالب وجدوله.</p></span></li>
+        <li><span class="num">3</span><span><b>حصة فردية مباشرة</b>
+          <p>شرح وتدريب وتصحيح فوري عبر Zoom، والطالب وحده مع المعلّم عبد الرؤوف ربيع.</p></span></li>
+        <li><span class="num">4</span><span><b>تقرير لولي الأمر</b>
+          <p>متابعة مختصرة بعد الحصة توضح ما تم إنجازه وما يحتاج إلى تدريب.</p></span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ===== حاسبة السعر ===== -->
+<section id="calculator" style="padding-top:0">
+  <div class="wrap">
+    <div class="center">
+      <span class="kicker">حاسبة السعر</span>
+      <h2 class="sec">احسب تكلفة الشهر في ثوانٍ</h2>
+      <p class="sec-sub">اختر المرحلة وعدد الحصص الأسبوعية. الحساب على أساس حصة مدتها ساعة، ولمدة 4 أسابيع.</p>
+    </div>
+
+    <div class="calc">
+      <div class="calc-form">
+        <h4><span class="n">1</span> اختر المرحلة الدراسية</h4>
+        <div class="opts" id="stageOpts">
+          <button type="button" class="opt active" data-stage="primary">ابتدائي<small><span data-price="primary">20</span> ريالًا / ساعة</small></button>
+          <button type="button" class="opt" data-stage="middle">متوسط<small><span data-price="middle">25</span> ريالًا / ساعة</small></button>
+          <button type="button" class="opt" data-stage="secondary">ثانوي<small><span data-price="secondary">35</span> ريالًا / ساعة</small></button>
+        </div>
+
+        <h4><span class="n">2</span> كم حصة في الأسبوع؟</h4>
+        <div class="opts four" id="sessionOpts">
+          <button type="button" class="opt" data-sessions="1">حصة<small>أسبوعيًا</small></button>
+          <button type="button" class="opt active" data-sessions="2">حصتان<small>أسبوعيًا</small></button>
+          <button type="button" class="opt" data-sessions="3">3 حصص<small>أسبوعيًا</small></button>
+          <button type="button" class="opt" data-sessions="4">4 حصص<small>أسبوعيًا</small></button>
+        </div>
+
+        <h4><span class="n">3</span> المادة (اختياري)</h4>
+        <select id="subjectSelect" aria-label="اختر المادة">
+          <option>كل المواد</option><option>رياضيات</option><option>علوم</option>
+          <option>لغتي</option><option>إنجليزي</option><option>فيزياء</option>
+          <option>كيمياء</option><option>أحياء</option><option>قدرات وتحصيلي</option>
+        </select>
+      </div>
+
+      <div class="summary">
+        <h3 style="margin-top:0">ملخص خطتك</h3>
+        <div class="line"><span>المرحلة</span><b id="sumStage">الابتدائية</b></div>
+        <div class="line"><span>المادة</span><b id="sumSubject">كل المواد</b></div>
+        <div class="line"><span>سعر الساعة</span><b><span id="sumRate">20</span> ريالًا</b></div>
+        <div class="line"><span>عدد حصص الشهر</span><b id="sumCount">8 حصص</b></div>
+        <div class="line"><span>مدة الحساب</span><b>4 أسابيع</b></div>
+        <div class="line" style="border:0;align-items:center">
+          <span>الإجمالي الشهري</span>
+          <span class="total"><span id="sumTotal">144</span> <small>ريالًا</small></span>
+        </div>
+        <p class="note" id="sumDiscount"></p>
+        <button class="wa-btn" type="button" id="sendPlanBtn">أرسل الخطة عبر واتساب</button>
+        <p class="note">أو ابدأ أولًا بالحصة التجريبية المجانية، ثم قرّر الخطة المناسبة.</p>
+        <div class="toast" id="planToast"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== الأسئلة الشائعة ===== -->
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="center">
+      <span class="kicker">الأسئلة الشائعة</span>
+      <h2 class="sec">كل ما يحتاج ولي الأمر إلى معرفته</h2>
+    </div>
+    <div class="faq">
+      <details><summary>هل الحصة التجريبية مجانية فعلًا؟<span class="plus">+</span></summary>
+        <p>نعم، الحصة التجريبية مجانية. هدفها التعرف على مستوى الطالب وطريقة الشرح، ثم اختيار الخطة المناسبة دون التزام مسبق.</p></details>
+      <details><summary>من الذي يدرّس ابني؟<span class="plus">+</span></summary>
+        <p>المعلّم عبد الرؤوف ربيع بنفسه في كل الحصص، فلا يتنقّل الطالب بين معلّمين، وتُبنى خطته على متابعة واحدة مستمرة.</p></details>
+      <details><summary>كيف تتم الحصص؟<span class="plus">+</span></summary>
+        <p>الحصص فردية ومباشرة عبر Zoom، فيكون الطالب وحده مع المعلّم، مع شرح وتدريب وتصحيح فوري أثناء الحصة.</p></details>
+      <details><summary>كم عدد الحصص ومدة كل حصة؟<span class="plus">+</span></summary>
+        <p>يمكن أن يأخذ الطالب من حصة إلى 4 حصص أسبوعيًا، وتتراوح مدة الحصة بين 40 و120 دقيقة حسب المادة واحتياج الطالب.</p></details>
+      <details><summary>كيف أعرف مستوى ابني بعد الحصة؟<span class="plus">+</span></summary>
+        <p>تصلك متابعة بعد كل حصة توضح ما تم شرحه وتدريبه، وما يحتاج إلى مزيد من الممارسة في الحصص التالية.</p></details>
+      <details><summary>هل الملازم مجانية؟<span class="plus">+</span></summary>
+        <p>نعم، تُتاح ملازم PDF مجانية لكل المراحل والمواد، وتُحدّث بملزمة جديدة كل يوم للمراجعة والتدريب.</p></details>
+      <details><summary>كيف أحجز؟<span class="plus">+</span></summary>
+        <p>اضغط زر الحصة المجانية أو أرسل خطة السعر عبر واتساب، وسنتواصل معك لتحديد المادة والموعد المناسب.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== آراء أولياء الأمور ===== -->
+<section id="reviews" style="padding-top:0">
+  <div class="wrap">
+    <div class="center">
+      <span class="kicker">رأيك يهمنا</span>
+      <h2 class="sec">شاركنا رأيك في الشرح</h2>
+      <p class="sec-sub">اكتب رأيك، وسنراجعه قبل أن يُنشر على الموقع.</p>
+    </div>
+    <form class="form-card" id="reviewForm">
+      <label for="reviewName">الاسم (اختياري)</label>
+      <input type="text" id="reviewName" placeholder="مثال: أم عبدالله">
+      <label>تقييمك (اختياري)</label>
+      <div class="stars-input" id="starsInput">
+        <button type="button" data-star="1" aria-label="نجمة واحدة">★</button>
+        <button type="button" data-star="2" aria-label="نجمتان">★</button>
+        <button type="button" data-star="3" aria-label="ثلاث نجوم">★</button>
+        <button type="button" data-star="4" aria-label="أربع نجوم">★</button>
+        <button type="button" data-star="5" aria-label="خمس نجوم">★</button>
+      </div>
+      <label for="reviewText">رأيك</label>
+      <textarea id="reviewText" rows="4" placeholder="اكتب رأيك في الشرح أو التعامل..." required></textarea>
+      <button class="gold-btn" type="submit" style="margin-top:20px">ابعت رأيك</button>
+      <p class="form-note">بإرسالك رأيك أنت موافق أن ننشره على الموقع باسمك، ولن يُنشر أي رأي إلا بعد المراجعة.</p>
+      <div class="toast" id="reviewToast"></div>
+    </form>
+  </div>
+</section>
+
+<!-- ===== الحجز: الحصة المجانية + طلب مكالمة ===== -->
+<section id="book" style="padding-top:0">
+  <div class="wrap">
+    <div class="final">
+      <h2>خلّي أول خطوة سهلة: جرّب حصة مجانية</h2>
+      <p>تعرّف على مستوى ابنك وطريقة شرح المعلّم عبد الرؤوف ربيع، وشاهد بنفسك كيف تكون الحصة الفردية المباشرة.</p>
+      <button class="gold-btn" type="button" id="freeBtn" style="font-size:1.05rem">احجز الحصة المجانية الآن</button>
+      <p style="margin-top:28px"><b>أو سيب رقمك ونكلمك إحنا</b></p>
+      <form class="callback" id="callbackForm">
+        <div><label for="cbName">الاسم</label>
+          <input type="text" id="cbName" placeholder="مثال: أم عبدالله" required></div>
+        <div><label for="cbPhone">رقم الجوال</label>
+          <input type="tel" id="cbPhone" placeholder="05xxxxxxxx" required>
+          <small style="color:#9fb6cc">رقم سعودي أو مصري، مثال: 0551234567 أو 01012345678</small></div>
+        <button class="dark-btn" type="submit">اطلب مكالمة</button>
+      </form>
+      <p class="form-note" style="color:#9fb6cc">هنستخدم الرقم في المكالمة بس.</p>
+      <div class="toast" id="bookToast" style="max-width:640px;margin-inline:auto;text-align:start"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===== الفوتر ===== -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#top"><span class="logo-mark">ر</span>
+          <span><b>أكاديمية الرؤوف</b><small>Al-Raouf Academy</small></span></a>
+        <p>دروس فردية مباشرة في المناهج السعودية لكل المراحل والمواد،
+           مع المعلّم عبد الرؤوف ربيع، ومتابعة بعد كل حصة وملازم مجانية.</p>
+      </div>
+      <div>
+        <h4>روابط سريعة</h4>
+        <ul>
+          <li><a href="#pricing">المواد والمراحل</a></li>
+          <li><a href="#calculator">الأسعار</a></li>
+          <li><a href="#teacher">المعلّم عبد الرؤوف ربيع</a></li>
+          <li><a href="#handouts">الملازم المجانية</a></li>
+          <li><a href="#book">الحصة التجريبية المجانية</a></li>
+          <li><a href="#reviews">آراء أولياء الأمور</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تواصل معنا</h4>
+        <ul>
+          <li><a href="https://wa.me/201010280371" target="_blank" rel="noopener">واتساب: <span dir="ltr">01010280371</span></a></li>
+          <li><a href="tel:+201010280371">اتصال: <span dir="ltr">01010280371</span></a></li>
+          <li><a href="#book">احجز حصة مجانية</a></li>
+          <li><a href="#calculator">احسب تكلفة الشهر</a></li>
+          <li><a href="#faq">الأسئلة الشائعة</a></li>
+        </ul>
+        <p>الحصص عبر Zoom · مواعيد بعد الظهر والمساء</p>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 أكاديمية الرؤوف — Al-Raouf Academy</span>
+      <span>مناهج سعودية · حصص فردية عبر Zoom</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   الإعدادات القابلة للتعديل — عدّل هنا فقط
+   ============================================================ */
+var CONFIG = {
+  whatsapp: "201010280371", // رقم الواتساب بصيغة دولية بدون + (01010280371)
+  discountPercent: 10,   // نسبة خصم الاشتراك الشهري
+  prices: {              // سعر الساعة بالريال لكل مرحلة
+    primary: 20,         // ابتدائي
+    middle: 25,          // متوسط
+    secondary: 35        // ثانوي
+  }
+};
+/* ===== نهاية الإعدادات — اللي تحت منطق الموقع ===== */
+
+var stageNames = { primary:"الابتدائية", middle:"المتوسطة", secondary:"الثانوية" };
+var state = { stage:"primary", sessions:2, stars:0 };
+
+/* تطبيق الأسعار والخصم من CONFIG على كل مكان في الصفحة */
+document.querySelectorAll("[data-price]").forEach(function(el){
+  el.textContent = CONFIG.prices[el.getAttribute("data-price")];
+});
+document.querySelectorAll("[data-discount]").forEach(function(el){
+  el.textContent = CONFIG.discountPercent;
+});
+
+/* إرسال رسالة واتساب، أو نسخها لو الرقم لسه مش محطوط */
+function sendMessage(text, toastEl){
+  if (CONFIG.whatsapp) {
+    window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(text), "_blank");
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(function(){
+      toastEl.textContent = "اتنسخت الرسالة ✅ الصقها في واتساب وابعتها للأكاديمية: «" + text + "»";
+      toastEl.classList.add("show");
+    });
+  } else {
+    toastEl.textContent = text;
+    toastEl.classList.add("show");
+  }
+}
+
+/* الوضع الليلي */
+var themeBtn = document.getElementById("themeBtn");
+if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+  document.documentElement.setAttribute("data-theme","dark");
+  themeBtn.textContent = "☀️";
+}
+themeBtn.addEventListener("click", function(){
+  var dark = document.documentElement.getAttribute("data-theme") === "dark";
+  document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
+  themeBtn.textContent = dark ? "🌙" : "☀️";
+});
+
+/* إظهار / إخفاء مواد كل مرحلة */
+document.querySelectorAll(".card .toggle").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var list = btn.parentElement.querySelector(".subjects");
+    var open = list.classList.toggle("open");
+    btn.textContent = open ? "إخفاء المواد" : "شوف المواد";
+  });
+});
+
+/* حاسبة السعر */
+function updateCalc(){
+  var rate = CONFIG.prices[state.stage];
+  var count = state.sessions * 4;                 // 4 أسابيع
+  var before = rate * count;
+  var total = Math.round(before * (1 - CONFIG.discountPercent/100));
+  document.getElementById("sumStage").textContent = stageNames[state.stage];
+  document.getElementById("sumSubject").textContent = document.getElementById("subjectSelect").value;
+  document.getElementById("sumRate").textContent = rate;
+  document.getElementById("sumCount").textContent = count + " حصص";
+  document.getElementById("sumTotal").textContent = total;
+  document.getElementById("sumDiscount").textContent =
+    "خصم " + CONFIG.discountPercent + "% — وفّرت " + (before-total) + " ريالًا من " + before + " ريالًا";
+}
+function pickOpts(containerId, attr, key){
+  var box = document.getElementById(containerId);
+  box.querySelectorAll(".opt").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      box.querySelectorAll(".opt").forEach(function(b){ b.classList.remove("active"); });
+      btn.classList.add("active");
+      state[key] = attr === "data-sessions" ? Number(btn.getAttribute(attr)) : btn.getAttribute(attr);
+      updateCalc();
+    });
+  });
+}
+pickOpts("stageOpts","data-stage","stage");
+pickOpts("sessionOpts","data-sessions","sessions");
+document.getElementById("subjectSelect").addEventListener("change", updateCalc);
+
+/* روابط "احسب تكلفة الشهر" تختار المرحلة تلقائيًا */
+document.querySelectorAll("[data-stage-link]").forEach(function(link){
+  link.addEventListener("click", function(){
+    var stage = link.getAttribute("data-stage-link");
+    document.querySelectorAll("#stageOpts .opt").forEach(function(b){
+      b.classList.toggle("active", b.getAttribute("data-stage") === stage);
+    });
+    state.stage = stage;
+    updateCalc();
+  });
+});
+updateCalc();
+
+document.getElementById("sendPlanBtn").addEventListener("click", function(){
+  var text = "السلام عليكم، عايز أشترك في أكاديمية الرؤوف — المرحلة " + stageNames[state.stage] +
+    "، المادة: " + document.getElementById("subjectSelect").value +
+    "، " + state.sessions + " حصة أسبوعيًا، الإجمالي الشهري " +
+    document.getElementById("sumTotal").textContent + " ريالًا بعد خصم " + CONFIG.discountPercent + "%.";
+  sendMessage(text, document.getElementById("planToast"));
+});
+
+/* زر ملزمة اليوم */
+document.getElementById("handoutBtn").addEventListener("click", function(){
+  document.getElementById("book").scrollIntoView({behavior:"smooth"});
+  sendMessage("السلام عليكم، عايز ملزمة اليوم المجانية من أكاديمية الرؤوف.",
+              document.getElementById("bookToast"));
+});
+
+/* الحصة المجانية + طلب مكالمة */
+document.getElementById("freeBtn").addEventListener("click", function(){
+  sendMessage("السلام عليكم، عايز أحجز الحصة التجريبية المجانية في أكاديمية الرؤوف مع المعلّم عبد الرؤوف ربيع.",
+              document.getElementById("bookToast"));
+});
+document.getElementById("callbackForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var name = document.getElementById("cbName").value.trim();
+  var phone = document.getElementById("cbPhone").value.trim();
+  sendMessage("السلام عليكم، أنا " + name + " ورقمي " + phone +
+              "، عايز مكالمة للاستفسار عن الحصة التجريبية المجانية في أكاديمية الرؤوف.",
+              document.getElementById("bookToast"));
+});
+
+/* تقييم النجوم + إرسال الرأي */
+document.querySelectorAll("#starsInput button").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    state.stars = Number(btn.getAttribute("data-star"));
+    document.querySelectorAll("#starsInput button").forEach(function(b){
+      b.classList.toggle("on", Number(b.getAttribute("data-star")) <= state.stars);
+    });
+  });
+});
+document.getElementById("reviewForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var name = document.getElementById("reviewName").value.trim() || "ولي أمر";
+  var text = document.getElementById("reviewText").value.trim();
+  var msg = "رأي جديد للموقع — الاسم: " + name +
+    (state.stars ? "، التقييم: " + state.stars + " من 5" : "") + "، الرأي: " + text;
+  sendMessage(msg, document.getElementById("reviewToast"));
+});
+</script>
+</body>
+</html>
